@@ -32,7 +32,7 @@ import { proyectos, tipoClasses, tipoLabels, categoriaLabels, categoriaColors } 
           <div #viewport class="overflow-hidden rounded-2xl">
             <div #track class="flex gap-4 max-sm:gap-0" [style.transform]="'translateX(' + offset() + 'px)'" [style.transition]="transitionEnabled() ? 'transform 0.5s ease-in-out' : 'none'">
               @for (proyecto of items(); track proyecto.link) {
-                <div class="flex-1 min-w-[200px] max-sm:w-full max-sm:flex-none">
+                <div class="flex-1 min-w-[200px] max-sm:w-full max-sm:flex-none max-sm:min-w-0">
                   <article class="flex h-full flex-col rounded-xl border border-base-content/15 bg-base-200 p-5 transition-colors hover:border-base-content/30 hover:bg-base-300">
                     <h3 class="mb-1.5 truncate text-lg font-semibold text-base-content">{{ proyecto.title }}</h3>
                     <p class="mb-3 line-clamp-2 text-sm leading-relaxed text-base-content/65">{{ proyecto.description }}</p>
@@ -125,8 +125,10 @@ export class ProyectosSlider implements AfterViewInit, OnDestroy {
   }
 
   private measureStep(): number {
+    const viewport = this.viewportRef?.nativeElement;
     const track = this.trackRef?.nativeElement;
-    if (!track) return this.cardMin + this.gap;
+    if (!viewport || !track) return this.cardMin + this.gap;
+    if (viewport.clientWidth < 640) return viewport.clientWidth;
     const card = track.firstElementChild as HTMLElement | null;
     if (!card) return this.cardMin + this.gap;
     return card.offsetWidth + this.gap;

@@ -2,7 +2,7 @@ import { TimelineEntry } from '../interfaces/timeline.interface';
 
 export const experience: TimelineEntry[] = [
   {
-    year: 'Nov 2025 — Actualidad',
+    year: 'Ene 2026 — Actualidad',
     title: 'Desarrollador Web',
     institution: 'Administradora Beraca, C.A.',
     description:

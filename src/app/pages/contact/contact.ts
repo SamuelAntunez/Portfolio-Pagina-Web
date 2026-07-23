@@ -188,11 +188,11 @@ import { EmailService, RateLimitError } from '../../services/email.service';
               @for (social of socialLinks; track social.id) {
                 <a
                   [href]="social.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  [target]="social.url.startsWith('http') ? '_blank' : null"
+                  [rel]="social.url.startsWith('http') ? 'noopener noreferrer' : null"
                   class="flex items-center gap-3 rounded-xl border border-base-300/50 px-4 py-3 text-sm font-medium text-base-content/70 transition-all hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0" [style.color]="socialColor(social.id)">
                     <path [attr.d]="social.icon" />
                   </svg>
                   {{ social.name }}
@@ -264,6 +264,18 @@ export default class ContactPage {
   private readonly pageLoadedAt = Date.now();
 
   protected readonly socialLinks = socialLinks;
+
+  private static readonly socialColors: Record<string, string> = {
+    github: '#333333',
+    linkedin: '#0A66C2',
+    whatsapp: '#25D366',
+    phone: '#22C55E',
+    sms: '#3B82F6',
+  };
+
+  protected socialColor(id: string): string {
+    return ContactPage.socialColors[id] || 'currentColor';
+  }
 
   protected nombre = '';
   protected email = '';
