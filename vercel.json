@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node scripts/set-env.mjs && npm run build",
+  "outputDirectory": "dist/Portafolio/browser",
+  "installCommand": "npm install",
+  "devCommand": "npm start",
+  "framework": null
+}
