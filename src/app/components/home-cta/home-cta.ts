@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
         <a
           href="/Samuel_Antunez_CV.pdf"
           download
-          class="inline-flex items-center gap-2 rounded-xl border-2 border-base-content/40 bg-transparent px-6 py-3 text-sm font-semibold text-base-content shadow-sm transition-all duration-300 hover:scale-105 hover:border-base-content/80 hover:bg-base-content/8 hover:shadow-md hover:shadow-base-content/20"
+          class="inline-flex items-center gap-2 rounded-xl border-2 border-primary/40 bg-transparent px-6 py-3 text-sm font-semibold text-base-content shadow-sm transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary/10 hover:shadow-md hover:shadow-primary/20"
           style="animation: fadeInUp 0.5s ease-out 0.1s both;"
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4">

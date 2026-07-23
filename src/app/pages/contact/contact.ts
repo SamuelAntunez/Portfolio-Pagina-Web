@@ -20,7 +20,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
       <div class="grid gap-10 md:grid-cols-5">
         <!-- Form -->
         <div class="md:col-span-3" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
-          <div class="rounded-2xl border border-base-300/50 bg-base-200/50 p-6 md:p-8">
+          <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 md:p-8 transition-colors hover:border-base-content/30 hover:bg-base-300">
             <h3 class="mb-6 text-xl font-semibold text-base-content">Envíame un mensaje</h3>
 
             <form #contactForm="ngForm" (ngSubmit)="submit(contactForm)" class="space-y-5">
@@ -181,7 +181,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
         <!-- Info sidebar -->
         <div class="space-y-6 md:col-span-2" style="animation: fadeInUp 0.6s ease-out 0.2s both;">
           <!-- Conectemos -->
-          <div class="rounded-2xl border border-base-300/50 bg-base-200/50 p-6">
+          <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
             <h3 class="mb-1 text-lg font-semibold text-base-content">Conectemos</h3>
             <p class="mb-4 text-sm text-base-content/65">Encuéntrame en estas plataformas</p>
             <div class="grid grid-cols-2 gap-3">
@@ -190,7 +190,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   [href]="social.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center gap-3 rounded-xl border border-base-300/50 px-4 py-3 text-sm font-medium text-base-content/70 transition-all hover:border-base-content/20 hover:bg-base-content/5 hover:text-base-content"
+                  class="flex items-center gap-3 rounded-xl border border-base-300/50 px-4 py-3 text-sm font-medium text-base-content/70 transition-all hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0">
                     <path [attr.d]="social.icon" />
@@ -202,7 +202,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
           </div>
 
           <!-- Ubicación -->
-          <div class="rounded-2xl border border-base-300/50 bg-base-200/50 p-6">
+          <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
             <h3 class="mb-1 text-lg font-semibold text-base-content">Ubicación</h3>
             <p class="mb-3 text-sm text-base-content/65">Dónde encontrarme</p>
             <div class="space-y-2 text-sm text-base-content/70">
@@ -238,7 +238,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
           </div>
 
           <!-- Disponibilidad -->
-          <div class="rounded-2xl border border-base-300/50 bg-base-200/50 p-6">
+          <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
             <h3 class="mb-1 text-lg font-semibold text-base-content">Disponibilidad</h3>
             <p class="mb-3 text-sm text-base-content/65">Estado actual</p>
             <div class="space-y-2 text-sm">

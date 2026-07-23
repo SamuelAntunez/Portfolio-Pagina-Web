@@ -12,7 +12,7 @@ import { stackName } from '../../data/stack.data';
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           @for (item of principalStack; track item.id) {
             <span
-              class="group relative flex cursor-default items-center gap-2 rounded-full border-2 border-base-content/20 bg-base-200 px-5 py-2.5 text-sm font-medium text-base-content transition-all duration-200 hover:scale-105 hover:border-base-content/40 hover:bg-base-300"
+              class="group relative flex cursor-default items-center gap-2 rounded-full border-2 border-primary/20 bg-base-200 px-5 py-2.5 text-sm font-medium text-base-content transition-all duration-200 hover:scale-105 hover:border-primary/40 hover:bg-base-300"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" class="size-4 shrink-0 text-base-content/60">
                 <path [attr.d]="item.icon" />

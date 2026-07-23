@@ -14,7 +14,7 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
         @for (entry of entries(); track entry.title; let i = $index) {
           <div class="relative mb-8 pl-10 last:mb-0 md:w-1/2 md:pl-0 {{ i % 2 === 0 ? 'md:pr-5' : 'md:ml-auto md:pl-5' }}">
             <div class="absolute left-2.5 top-2 size-3 rounded-full border-2 border-primary bg-base-100 {{ i % 2 === 0 ? 'md:left-auto md:right-[-6px]' : 'md:left-[-6px]' }}"></div>
-            <div class="rounded-2xl border border-base-300/50 bg-base-200/50 p-7 transition-all hover:border-base-content/20 hover:bg-base-200">
+            <div class="rounded-xl border border-base-content/15 bg-base-200 p-7 transition-colors hover:border-base-content/30 hover:bg-base-300">
               <span class="mb-1 inline-block rounded-full bg-primary/15 px-3 py-0.5 text-base font-semibold text-primary">{{ entry.year }}</span>
               <h4 class="text-2xl font-semibold text-base-content">{{ entry.title }}</h4>
               @if (entry.institution) {
@@ -37,7 +37,7 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
                 <ul class="mt-2 space-y-1">
                   @for (ach of entry.achievements; track ach) {
                     <li class="flex items-baseline gap-2 text-base font-medium text-base-content/80">
-                      <svg class="size-5 shrink-0 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+                      <svg class="size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                       </svg>
                       {{ ach }}

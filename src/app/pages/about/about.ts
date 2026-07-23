@@ -37,7 +37,7 @@ import {
     <section class="mx-auto mt-16 max-w-5xl px-4" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
       <div class="flex flex-wrap justify-center gap-4">
         @for (stat of stats; track stat.label) {
-          <div class="flex w-[calc(50%-0.5rem)] flex-col items-center rounded-2xl border border-base-300/50 bg-base-200/50 p-6 text-center transition-all hover:border-base-content/20 hover:bg-base-200 md:w-[calc(25%-0.75rem)]">
+          <div class="flex w-[calc(50%-0.5rem)] flex-col items-center rounded-xl border border-base-content/15 bg-base-200 p-6 text-center transition-colors hover:border-base-content/30 hover:bg-base-300 md:w-[calc(25%-0.75rem)]">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mb-3 size-7 text-base-content/40">
               <path [attr.d]="stat.icon" />
             </svg>
@@ -47,27 +47,6 @@ import {
         }
       </div>
     </section>
-
-    <!-- Personal info -->
-    <section class="mx-auto mt-16 max-w-5xl px-4" style="animation: fadeInUp 0.6s ease-out 0.15s both;">
-      <h3 class="mb-8 text-2xl font-bold tracking-tight text-base-content text-center">Datos personales</h3>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        @for (item of personalInfo; track item.label) {
-          <div class="flex items-center gap-4 rounded-xl border border-base-300/50 bg-base-200/50 px-5 py-4 transition-all hover:border-base-content/20 hover:bg-base-200">
-            <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-base-content/10">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-5 text-base-content/60">
-                <path [attr.d]="item.icon" />
-              </svg>
-            </div>
-            <div>
-              <p class="text-xs font-medium uppercase tracking-wider text-base-content/40">{{ item.label }}</p>
-              <p class="text-sm font-medium text-base-content/80">{{ item.value }}</p>
-            </div>
-          </div>
-        }
-      </div>
-    </section>
-
     <!-- StackGrid -->
     <section class="py-16 text-center" style="animation: fadeInUp 0.6s ease-out 0.2s both;">
       <div class="mx-auto max-w-6xl px-4">

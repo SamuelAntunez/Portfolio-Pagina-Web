@@ -1,14 +1,14 @@
 <nav class="fixed top-0 left-0 right-0 z-50 border-b border-base-300/40 bg-base-200/90 backdrop-blur-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
     <a routerLink="/" (click)="closeMobile()" class="select-none">
-      <span class="text-2xl font-bold tracking-tight text-base-content">Samuel Antunez</span>
+      <span class="text-2xl font-bold tracking-tight text-primary">Samuel Antunez</span>
     </a>
 
     <div class="hidden items-center gap-0.5 md:flex">
       @for (link of links; track link.path) {
         <a
           [routerLink]="link.path"
-          routerLinkActive="bg-base-content/10 text-base-content/100"
+          routerLinkActive="bg-base-content/10 text-primary"
           [routerLinkActiveOptions]="{ exact: true }"
            class="flex items-center gap-1.5 rounded-lg px-3 py-2 text-[15px] font-medium tracking-tight text-base-content/55 transition-colors hover:text-base-content hover:bg-base-content/10"
         >

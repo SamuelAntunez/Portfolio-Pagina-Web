@@ -20,7 +20,7 @@ import {
     <section class="mx-auto mt-12 max-w-5xl px-4 pb-13" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         @for (item of formacion; track item.title) {
-          <div class="flex flex-col rounded-2xl border border-base-300/50 bg-base-200/50 p-6 transition-all hover:border-base-content/20 hover:bg-base-200">
+          <div class="flex flex-col rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
             <span class="mb-3 inline-flex self-start rounded-full px-3 py-1 text-xs font-medium {{ formacionColors[item.type] }}">
               {{ formacionLabels[item.type] }}
             </span>
@@ -32,7 +32,7 @@ import {
                 [href]="item.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-base-content/50 transition-colors hover:text-base-content"
+                class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary/70 transition-colors hover:text-primary"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
