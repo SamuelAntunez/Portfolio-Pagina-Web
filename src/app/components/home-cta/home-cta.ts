@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
     <section class="py-10 text-center" style="animation: fadeInUp 0.6s ease-out both;">
       <div class="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-4">
         <a
-          href="/Samuel_Antunez_CV.pdf"
+          href="/Samuel_Antunez_CV_1page.pdf"
           download
           class="inline-flex items-center gap-2 rounded-xl border-2 border-primary/40 bg-transparent px-6 py-3 text-sm font-semibold text-base-content shadow-sm transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary/10 hover:shadow-md hover:shadow-primary/20"
           style="animation: fadeInUp 0.5s ease-out 0.1s both;"
