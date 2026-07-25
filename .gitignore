@@ -8,8 +8,10 @@
 
 # Node
 /node_modules
-npm-debug.log
+npm-debug.log*
 yarn-error.log
+*.tsbuildinfo
+*.tgz
 
 # IDEs and editors
 .idea/
@@ -41,6 +43,12 @@ __screenshots__/
 
 # Environment variables
 /src/environments/environment.ts
+
+# Temp files from scripts
+/tmp-pdf-extraction/
+
+# Reference CV (not mine)
+/public/cv luis.pdf
 
 # System files
 .DS_Store
