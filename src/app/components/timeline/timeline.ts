@@ -5,9 +5,9 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
   selector: 'app-timeline',
   standalone: true,
   template: `
-    <section class="mx-auto py-3 max-w-7xl px-4" style="animation: fadeInUp 0.6s ease-out 0.3s both;">
+    <section class="py-10" style="animation: fadeInUp 0.6s ease-out 0.3s both;">
       @if (title()) {
-        <h3 class="mb-8 text-center text-2xl font-bold tracking-tight text-base-content">{{ title() }}</h3>
+        <h2 class="mb-8 text-center text-2xl font-bold tracking-tight text-base-content">{{ title() }}</h2>
       }
       <div class="relative">
         <div class="absolute left-4 top-2 h-[calc(100%-16px)] w-px bg-base-content/20 md:left-1/2 md:-translate-x-1/2"></div>
@@ -16,7 +16,7 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
             <div class="absolute left-2.5 top-2 size-3 rounded-full border-2 border-primary bg-base-100 {{ i % 2 === 0 ? 'md:left-auto md:right-[-6px]' : 'md:left-[-6px]' }}"></div>
             <div class="rounded-xl border border-base-content/15 bg-base-200 p-7 transition-colors hover:border-base-content/30 hover:bg-base-300">
               <span class="mb-1 inline-block rounded-full bg-primary/15 px-3 py-0.5 text-base font-semibold text-primary">{{ entry.year }}</span>
-              <h4 class="text-2xl font-semibold text-base-content">{{ entry.title }}</h4>
+              <h2 class="text-lg font-semibold text-base-content">{{ entry.title }}</h2>
               @if (entry.institution) {
                 <p class="mt-0.5 text-base font-medium text-base-content/50">{{ entry.institution }}</p>
               }
@@ -37,7 +37,7 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
                 <ul class="mt-2 space-y-1">
                   @for (ach of entry.achievements; track ach) {
                     <li class="flex items-baseline gap-2 text-base font-medium text-base-content/80">
-                      <svg class="size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor">
+                      <svg class="size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                       </svg>
                       {{ ach }}
@@ -60,6 +60,6 @@ import { TimelineEntry } from '../../interfaces/timeline.interface';
   `,
 })
 export class TimelineComponent {
-  entries = input.required<TimelineEntry[]>();
+  entries = input<TimelineEntry[]>();
   title = input<string>();
 }

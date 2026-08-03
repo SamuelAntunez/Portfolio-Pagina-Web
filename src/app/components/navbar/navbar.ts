@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 
@@ -10,8 +10,22 @@ import { ThemeService } from '../../services/theme.service';
 })
 export class Navbar {
   private readonly themeService = inject(ThemeService);
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
   protected readonly isDark = this.themeService.isDark;
   protected readonly mobileOpen = signal(false);
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    this.closeMobile();
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected onDocumentClick(event: MouseEvent): void {
+    if (!this.mobileOpen()) return;
+    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
+      this.closeMobile();
+    }
+  }
 
   protected readonly links = [
     { path: '/', label: 'Inicio', icon: 'home' },

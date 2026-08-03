@@ -29,6 +29,7 @@ export const formacion: FormacionEntry[] = [
     description:
       'Formación integral del idioma inglés desde nivel básico hasta avanzado, desarrollando habilidades de comunicación, lectura y escritura.',
     type: 'curso',
+    link: '/certificado-ingles-samuel.png',
   },
   {
     title: 'Ingeniería de Sistemas',

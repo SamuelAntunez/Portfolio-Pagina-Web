@@ -8,9 +8,9 @@ import { Component } from '@angular/core';
       <h1 class="text-3xl font-bold tracking-tight text-primary sm:text-5xl">
         Samuel Antunez
       </h1>
-      <h3 class="mt-2 text-xl font-semibold tracking-tight text-base-content sm:text-3xl">
+      <h2 class="mt-2 text-xl font-semibold tracking-tight text-base-content sm:text-3xl">
         Ingeniero de Sistemas | Desarrollador Full Stack.
-      </h3>
+      </h2>
       <p class="mt-4 max-w-2xl text-xl text-base-content/65">
         Especializado en arquitectura limpia, código mantenible, aplicaciones escalables y soluciones de software de alta calidad.
       </p>

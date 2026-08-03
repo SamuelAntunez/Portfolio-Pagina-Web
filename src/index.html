@@ -1,14 +1,41 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Samuel Antunez Portafolio</title>
+  <title>Samuel Antunez | Desarrollador Full Stack Junior</title>
+  <meta name="description" content="Portafolio de Samuel Antunez, Ingeniero de Sistemas y desarrollador Full Stack junior especializado en Angular, NestJS y Clean Architecture.">
+  <meta name="theme-color" content="#0f0f14">
+  <link rel="canonical" href="https://samuelantunez.vercel.app/">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <!-- <link rel="alternate icon" href="favicon.ico" type="image/x-icon"> -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samuel Antunez | Desarrollador Full Stack Junior">
+  <meta property="og:description" content="Portafolio de Samuel Antunez, Ingeniero de Sistemas y desarrollador Full Stack junior especializado en Angular, NestJS y Clean Architecture.">
+  <meta property="og:image" content="/og.png">
+  <meta property="og:url" content="https://samuelantunez.vercel.app/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Samuel Antunez | Desarrollador Full Stack Junior">
+  <meta name="twitter:description" content="Portafolio de Samuel Antunez, Ingeniero de Sistemas y desarrollador Full Stack junior especializado en Angular, NestJS y Clean Architecture.">
+  <meta name="twitter:image" content="/og.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-content">Saltar al contenido</a>
   <app-root></app-root>
 </body>
 </html>

@@ -1,11 +1,12 @@
 import { formacion, FormacionEntry } from "./formacion.data";
 import { Stack, stackName } from "./stack.data";
+import { proyectos } from "./proyectos.data";
 import { TimelineEntry } from "../interfaces/timeline.interface";
 
 export const avatarInitials = 'SA';
 
-export const aboutBio = `Ingeniero de Sistemas con experiencia en desarrollo Full Stack,
-especializado en construir aplicaciones web escalables, eficientes y con código limpio.
+export const aboutBio = `Ingeniero de Sistemas - Desarrollador Full Stack junior, 
+especializado en construir aplicaciones web escalables, utilizando principios de Clean Code y Clean Architecture.
 Apasionado por la arquitectura de software, las buenas prácticas y el aprendizaje continuo.
 Me motiva transformar ideas en soluciones digitales funcionales que generen impacto real.`;
 
@@ -27,14 +28,11 @@ export const stackQuantity = (stack: Stack[]) => {
   return principal + funcional;
 }
 
-export const projectsQuantity = () => {
-  const projects = 2;
-  return projects;
-}
+export const projectsQuantity = () => proyectos.length;
 
 export const stats: Stat[] = [
   {
-    value: '1+',
+    value: '>1',
     label: 'Años de experiencia',
     icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
   },
@@ -64,9 +62,9 @@ export const timeline: TimelineEntry[] = [
     description: 'Formación integral en Oxford International Center del idioma inglés desde nivel básico hasta avanzado, desarrollando habilidades de comunicación, lectura y escritura.',
   },
   {
-    year: '2020 — 2026',
+    year: '2021 — 2026',
     title: 'Ingeniería de Sistemas (UNEFA — Universidad Nacional Experimental de las Fuerzas Armadas)',
-    description: 'Formación universitaria enfocada en ingeniería de software, bases de datos, redes y metodologías ágiles. Proyectos académicos con tecnologías del ecosistema JavaScript y .NET.',
+    description: 'Formación universitaria en ingeniería de Sistemas, enfocada en Desarrollo de Software, Metodologías Agiles, Redes y Seguridad, Analisis de Sistema y habilidades blandas.',
   },
 ];
 
@@ -94,7 +92,7 @@ export const personalInfo: PersonalInfoItem[] = [
   },
   {
     label: 'Intereses',
-    value: 'Arquitectura limpia, Open Source, automatización, ciberseguridad',
+    value: 'Arquitectura limpia, Open Source, Inteligencia Artificial, Automatización, Desarrollo de Software ',
     icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
   },
 ];
