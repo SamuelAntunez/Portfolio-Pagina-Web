@@ -292,42 +292,8 @@
 
 
 
-  --radius-selector:1rem;
-
-  --radius-field:.75rem;
-
-  --radius-box:1.25rem;
-
 }
 
-
-
-
-/* =====================================================
-   PORTFOLIO TOKENS
-   ===================================================== */
-
-
-:root {
-
-
-  --portfolio-gold:
-    #f59e0b;
-
-
-  --portfolio-blue:
-    #38bdf8;
-
-
-  --portfolio-glass:
-    rgba(255,255,255,.05);
-
-
-  --portfolio-border:
-    rgba(255,255,255,.10);
-
-
-}
 
 
 
@@ -455,6 +421,27 @@
 
 
 /* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================================
    GLOBAL
    ===================================================== */
 
@@ -478,9 +465,7 @@ body {
 
 
 
-  background:
-    var(--bg-image) center / cover no-repeat fixed,
-
+  background-color:
     var(--color-base-100);
 
 
@@ -494,6 +479,20 @@ body {
 }
 
 body::before {
+
+  content: '';
+
+  position: fixed;
+
+  inset: 0;
+
+  background: var(--bg-image) center / cover no-repeat;
+
+  z-index: -2;
+
+}
+
+body::after {
 
   content: '';
 
@@ -518,52 +517,3 @@ body::before {
 
 
 
-/* =====================================================
-   GLASS COMPONENT
-   ===================================================== */
-
-
-.glass-card {
-
-
-  background:
-    rgba(255,255,255,.05);
-
-
-
-  border:
-    1px solid rgba(255,255,255,.10);
-
-
-
-  backdrop-filter:
-    blur(18px);
-
-
-
-  transition:
-    all .35s ease;
-
-
-}
-
-
-
-.glass-card:hover {
-
-
-  transform:
-    translateY(-8px);
-
-
-
-  border-color:
-    rgba(245,158,11,.4);
-
-
-
-  box-shadow:
-    0 25px 50px rgba(0,0,0,.35);
-
-
-}

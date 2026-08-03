@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { socialLinks } from '../../data/social.data';
 import { EmailService, RateLimitError } from '../../services/email.service';
@@ -8,10 +8,10 @@ import { EmailService, RateLimitError } from '../../services/email.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <section class="mx-auto max-w-6xl px-4 pt-8 pb-16">
+    <section class="pt-8 pb-16">
       <div class="mb-12 text-center" style="animation: fadeInUp 0.6s ease-out both;">
-        <h2 class="mb-2 text-4xl font-bold tracking-tight text-base-content">Contacto</h2>
-        <p class="text-base text-base-content/65">
+        <h1 class="mb-2 text-4xl font-bold tracking-tight text-base-content">Contacto</h1>
+        <p class="text-lg text-base-content/65">
           Estoy abierto a nuevas oportunidades. Si tienes un proyecto en mente o solo quieres
           saludar, no dudes en escribirme.
         </p>
@@ -21,7 +21,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
         <!-- Form -->
         <div class="md:col-span-3" style="animation: fadeInUp 0.6s ease-out 0.1s both;">
           <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 md:p-8 transition-colors hover:border-base-content/30 hover:bg-base-300">
-            <h3 class="mb-6 text-xl font-semibold text-base-content">Envíame un mensaje</h3>
+            <h2 class="mb-6 text-lg font-semibold text-base-content">Envíame un mensaje</h2>
 
             <form #contactForm="ngForm" (ngSubmit)="submit(contactForm)" class="space-y-5">
               <!-- Honeypot -->
@@ -45,7 +45,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   required
                   minlength="3"
                   placeholder="Tu nombre"
-                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content outline-none transition-all placeholder:text-base-content/30 focus:border-base-content/30 focus:ring-1 focus:ring-base-content/20"
+                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content transition-all placeholder:text-base-content/30 focus:border-primary/40 focus:ring-1 focus:ring-primary/30"
                 />
                 @if (nombreRef.invalid && nombreRef.touched) {
                   <p class="mt-1 text-xs text-error/80">Mínimo 3 caracteres</p>
@@ -65,7 +65,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   required
                   email
                   placeholder="tu@email.com"
-                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content outline-none transition-all placeholder:text-base-content/30 focus:border-base-content/30 focus:ring-1 focus:ring-base-content/20"
+                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content transition-all placeholder:text-base-content/30 focus:border-primary/40 focus:ring-1 focus:ring-primary/30"
                 />
                 @if (emailRef.invalid && emailRef.touched) {
                   <p class="mt-1 text-xs text-error/80">Ingresa un email válido</p>
@@ -82,7 +82,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   name="asunto"
                   [(ngModel)]="asunto"
                   required
-                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content outline-none transition-all focus:border-base-content/30 focus:ring-1 focus:ring-base-content/20"
+                  class="w-full rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content transition-all focus:border-primary/40 focus:ring-1 focus:ring-primary/30"
                 >
                   <option value="" disabled selected>Selecciona una opción</option>
                   <option value="Oferta laboral">Oferta laboral</option>
@@ -109,7 +109,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   minlength="10"
                   rows="5"
                   placeholder="Cuéntame sobre tu proyecto o consulta..."
-                  class="w-full resize-none rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content outline-none transition-all placeholder:text-base-content/30 focus:border-base-content/30 focus:ring-1 focus:ring-base-content/20"
+                  class="w-full resize-none rounded-xl border border-base-300/50 bg-base-100/50 px-4 py-2.5 text-sm text-base-content transition-all placeholder:text-base-content/30 focus:border-primary/40 focus:ring-1 focus:ring-primary/30"
                 ></textarea>
                 @if (mensajeRef.invalid && mensajeRef.touched) {
                   <p class="mt-1 text-xs text-error/80">Mínimo 10 caracteres</p>
@@ -119,10 +119,10 @@ import { EmailService, RateLimitError } from '../../services/email.service';
               <button
                 type="submit"
                 [disabled]="contactForm.invalid || status() === 'sending'"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-content shadow-md shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-content shadow-md shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 @if (status() === 'sending') {
-                  <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle
                       class="opacity-25"
                       cx="12"
@@ -145,7 +145,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
-                    class="size-4"
+                    class="size-4" aria-hidden="true"
                   >
                     <path d="M22 2 11 13" />
                     <path d="M22 2 15 22 11 13 2 9 22 2z" />
@@ -153,27 +153,28 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   Enviar mensaje
                 }
               </button>
-              @if (status() === 'success') {
-                <div
-                  class="rounded-xl bg-success/20 px-4 py-3 text-sm font-medium text-emerald-600 dark:text-success"
-                >
-                  Mensaje enviado con éxito. Te responderé pronto.
-                </div>
-              }
-              @if (status() === 'error') {
-                <div
-                  class="rounded-xl bg-error/15 px-4 py-3 text-sm font-medium text-red-600 dark:text-error"
-                >
-                  Error al enviar el mensaje. Intenta de nuevo más tarde.
-                </div>
-              }
-              @if (status() === 'rateLimit') {
-                <div
-                  class="rounded-xl bg-warning/15 px-4 py-3 text-sm font-medium text-amber-600 dark:text-warning"
-                >
-                  Has enviado un mensaje recientemente. Espera un minuto antes de intentar de nuevo.
-                </div>
-              }
+              <div aria-live="polite">
+                @if (status() === 'success') {
+                  <div class="rounded-xl bg-success/15 px-4 py-3 text-sm font-medium text-success">
+                    Mensaje enviado con éxito. Te responderé pronto.
+                  </div>
+                }
+                @if (status() === 'error') {
+                  <div class="rounded-xl bg-error/15 px-4 py-3 text-sm font-medium text-error">
+                    Error al enviar el mensaje. Intenta de nuevo más tarde.
+                  </div>
+                }
+                @if (status() === 'rateLimit') {
+                  <div class="rounded-xl bg-warning/15 px-4 py-3 text-sm font-medium text-warning">
+                    Has enviado un mensaje recientemente. Espera un minuto antes de intentar de nuevo.
+                  </div>
+                }
+                @if (status() === 'tooFast') {
+                  <div class="rounded-xl bg-warning/15 px-4 py-3 text-sm font-medium text-warning">
+                    Espera un momento antes de enviar el formulario.
+                  </div>
+                }
+              </div>
             </form>
           </div>
         </div>
@@ -182,7 +183,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
         <div class="space-y-6 md:col-span-2" style="animation: fadeInUp 0.6s ease-out 0.2s both;">
           <!-- Conectemos -->
           <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
-            <h3 class="mb-1 text-lg font-semibold text-base-content">Conectemos</h3>
+            <h2 class="mb-1 text-lg font-semibold text-base-content">Conectemos</h2>
             <p class="mb-4 text-sm text-base-content/65">Encuéntrame en estas plataformas</p>
             <div class="grid grid-cols-2 gap-3">
               @for (social of socialLinks; track social.id) {
@@ -192,7 +193,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   [rel]="social.url.startsWith('http') ? 'noopener noreferrer' : null"
                   class="flex items-center gap-3 rounded-xl border border-base-300/50 px-4 py-3 text-sm font-medium text-base-content/70 transition-all hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0" [style.color]="socialColor(social.id)">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="size-5 shrink-0" [style.color]="socialColor(social.id)" aria-hidden="true">
                     <path [attr.d]="social.icon" />
                   </svg>
                   {{ social.name }}
@@ -203,7 +204,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
 
           <!-- Ubicación -->
           <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
-            <h3 class="mb-1 text-lg font-semibold text-base-content">Ubicación</h3>
+            <h2 class="mb-1 text-lg font-semibold text-base-content">Ubicación</h2>
             <p class="mb-3 text-sm text-base-content/65">Dónde encontrarme</p>
             <div class="space-y-2 text-sm text-base-content/70">
               <div class="flex items-center gap-3">
@@ -213,7 +214,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  class="size-4 shrink-0 text-base-content/50"
+                  class="size-4 shrink-0 text-base-content/50" aria-hidden="true"
                 >
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
@@ -227,7 +228,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  class="size-4 shrink-0 text-base-content/50"
+                  class="size-4 shrink-0 text-base-content/50" aria-hidden="true"
                 >
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
@@ -239,7 +240,7 @@ import { EmailService, RateLimitError } from '../../services/email.service';
 
           <!-- Disponibilidad -->
           <div class="rounded-xl border border-base-content/15 bg-base-200 p-6 transition-colors hover:border-base-content/30 hover:bg-base-300">
-            <h3 class="mb-1 text-lg font-semibold text-base-content">Disponibilidad</h3>
+            <h2 class="mb-1 text-lg font-semibold text-base-content">Disponibilidad</h2>
             <p class="mb-3 text-sm text-base-content/65">Estado actual</p>
             <div class="space-y-2 text-sm">
               <div class="flex items-center gap-2.5">
@@ -269,8 +270,7 @@ export default class ContactPage {
     github: '#333333',
     linkedin: '#0A66C2',
     whatsapp: '#25D366',
-    phone: '#22C55E',
-    sms: '#3B82F6',
+    email: '#EA4335',
   };
 
   protected socialColor(id: string): string {
@@ -283,14 +283,18 @@ export default class ContactPage {
   protected mensaje = '';
   protected honeypot = '';
 
-  protected readonly status = signal<'idle' | 'sending' | 'success' | 'error' | 'rateLimit'>(
-    'idle',
-  );
+  protected readonly status = signal<
+    'idle' | 'sending' | 'success' | 'error' | 'rateLimit' | 'tooFast'
+  >('idle');
 
   protected async submit(form: any): Promise<void> {
     if (form.invalid || this.honeypot) return;
 
-    if (Date.now() - this.pageLoadedAt < 3000) return;
+    if (Date.now() - this.pageLoadedAt < 3000) {
+      this.status.set('tooFast');
+      setTimeout(() => this.status.set('idle'), 4000);
+      return;
+    }
 
     this.status.set('sending');
 

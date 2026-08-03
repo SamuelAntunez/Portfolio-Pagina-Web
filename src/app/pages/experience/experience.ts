@@ -8,12 +8,12 @@ import { experience } from '../../data/experience.data';
   imports: [TimelineComponent],
   template: `
     <section
-      class="flex pt-8 flex-col items-center pb-16 "
+      class="flex flex-col items-center pt-8 pb-16"
       style="animation: fadeInUp 0.6s ease-out both;"
     >
-      <h2 class="text-4xl font-bold tracking-tight text-base-content text-center">Experiencia</h2>
-      <p class="mt-4 max-w-xl text-base-content/65 text-center">Mi trayectoria profesional.</p>
-      <app-timeline [entries]="experience"  />
+      <h1 class="text-4xl font-bold tracking-tight text-base-content text-center">Experiencia</h1>
+      <p class="mt-4 max-w-xl text-lg text-base-content/65 text-center">Mi trayectoria profesional.</p>
+      <app-timeline [entries]="experience" />
     </section>
   `,
 })
