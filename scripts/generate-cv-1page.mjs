@@ -96,11 +96,26 @@ const education = [
   { title: 'Inglés Básico a Avanzado', institution: 'Oxford International Center', year: '2017 — 2019' },
 ];
 
-const certifications = [
-  { title: 'Angular: De cero a experto', year: '2026', hours: '33.5 h', institution: 'Udemy', author: 'Fernando Herrera' },
-  { title: 'NodeJS: De cero a experto', year: '2026', hours: '37.5 h', institution: 'Udemy', author: 'Fernando Herrera' },
-  { title: 'Nest: Backend escalable con Node', year: '2026', hours: '24 h', institution: 'Udemy', author: 'Fernando Herrera' },
-  { title: 'JavaScript Moderno', year: '2026', hours: '20.5 h', institution: 'Udemy', author: 'Fernando Herrera' },
+const courseGroups = [
+  {
+    platform: 'Udemy',
+    author: 'Fernando Herrera',
+    courses: [
+      { title: 'Angular: De cero a experto', hours: '33.5 h', year: '2026' },
+      { title: 'NodeJS: De cero a experto', hours: '37.5 h', year: '2026' },
+      { title: 'Nest: Backend escalable con Node', hours: '24 h', year: '2026' },
+      { title: 'JavaScript Moderno', hours: '20.5 h', year: '2025' },
+    ],
+  },
+  {
+    platform: 'Metal Code',
+    author: 'Héctor de León Guevara',
+    courses: [
+      { title: 'Curso de C# .NET', hours: '7 h', year: '2026' },
+      { title: 'Curso de Fundamentos de .NET', hours: '5 h', year: '2026' },
+      { title: 'Curso de Programación Backend en .NET', hours: '6.5 h', year: '2026' },
+    ],
+  },
 ];
 
 function html() {
@@ -140,9 +155,11 @@ function html() {
     <div class="ei"><span class="ey">${e.year}</span> <span class="et">${e.title}</span> <span class="eins">${e.institution}</span></div>
   `).join('');
 
-  const certHtml = certifications.map(c => `
-    <div class="ci"><span class="cy">${c.year}</span> <span class="ct">${c.title}</span> <span class="ch">${c.hours}</span>
-    <div class="ci-det">${c.institution} · ${c.author}</div></div>
+  const certHtml = courseGroups.map(g => `
+    <div class="cgroup">
+      <div class="cg-hdr">${g.platform} · ${g.author}</div>
+      ${g.courses.map(c => `<div class="cg-item">${c.title} <span class="ch">— ${c.year} · ${c.hours}</span></div>`).join('')}
+    </div>
   `).join('');
 
   const projHtml = projects.map(p => `
@@ -217,11 +234,10 @@ function html() {
   .ey { font-weight: 600; color: #1e3a5f; }
   .et { font-weight: 600; }
   .eins { color: #64748b; }
-  .ci { margin-bottom: 4px; font-size: 8.5pt; }
-  .cy { font-weight: 600; color: #1e3a5f; }
-  .ct { }
+  .cgroup { margin-bottom: 6px; break-inside: avoid; }
+  .cg-hdr { font-size: 8pt; font-weight: 700; color: #1e3a5f; margin-bottom: 1px; }
+  .cg-item { font-size: 8.5pt; padding-left: 8px; line-height: 1.35; }
   .ch { color: #64748b; }
-  .ci-det { font-size: 7.5pt; color: #64748b; }
   .exp-item { margin-bottom: 10px; break-inside: avoid; }
   .exp-hdr { display: flex; gap: 5px; margin-bottom: 2px; }
   .exp-year { font-size: 8pt; font-weight: 600; color: #1e3a5f; white-space: nowrap; min-width: 78px; }

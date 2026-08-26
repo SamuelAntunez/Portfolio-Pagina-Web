@@ -126,11 +126,26 @@ const education = [
   { title: 'Inglés Básico a Avanzado', institution: 'Oxford International Center', year: '2017 — 2019', desc: 'Formación integral del idioma inglés desde nivel básico hasta avanzado.' },
 ];
 
-const certifications = [
-  { title: 'Angular: De cero a experto', institution: 'Fernando Herrera — Udemy', year: '2026', hours: '33.5 h' },
-  { title: 'NodeJS: De cero a experto', institution: 'Fernando Herrera — Udemy', year: '2026', hours: '37.5 h' },
-  { title: 'Nest: Backend escalable con Node', institution: 'Fernando Herrera — Udemy', year: '2026', hours: '24 h' },
-  { title: 'JavaScript Moderno', institution: 'Fernando Herrera — Udemy', year: '2026', hours: '20.5 h' },
+const courseGroups = [
+  {
+    platform: 'Udemy',
+    author: 'Fernando Herrera',
+    courses: [
+      { title: 'Angular: De cero a experto', hours: '33.5 h', year: '2026' },
+      { title: 'NodeJS: De cero a experto', hours: '37.5 h', year: '2026' },
+      { title: 'Nest: Backend escalable con Node', hours: '24 h', year: '2026' },
+      { title: 'JavaScript Moderno', hours: '20.5 h', year: '2025' },
+    ],
+  },
+  {
+    platform: 'Metal Code',
+    author: 'Héctor de León Guevara',
+    courses: [
+      { title: 'Curso de C# .NET', hours: '7 h', year: '2026' },
+      { title: 'Curso de Fundamentos de .NET', hours: '5 h', year: '2026' },
+      { title: 'Curso de Programación Backend en .NET', hours: '6.5 h', year: '2026' },
+    ],
+  },
 ];
 
 // ── HTML TEMPLATE ─────────────────────────────────────────────────────────────
@@ -189,19 +204,17 @@ function html() {
     </div>
   `).join('');
 
-  const halfCerts = Math.ceil(certifications.length / 2);
-  const certsCol1 = certifications.slice(0, halfCerts);
-  const certsCol2 = certifications.slice(halfCerts);
-
-  const renderCertCol = (cols) => cols.map(c => `
-    <div class="cert-item">
-      <span class="cert-year">${c.year}</span>
-      <div class="cert-info">
-        <span class="cert-title">${c.title}</span>
-        <span class="cert-inst">${c.institution} — ${c.hours}</span>
-      </div>
+  const renderCertGroup = (g) => `
+    <div class="cert-group">
+      <span class="cert-group-hdr">${g.platform} · ${g.author}</span>
+      ${g.courses.map(c => `
+        <div class="cert-item">
+          <span class="cert-title">${c.title}</span>
+          <span class="cert-inst">${c.year} · ${c.hours}</span>
+        </div>
+      `).join('')}
     </div>
-  `).join('');
+  `;
 
   return `<!DOCTYPE html>
 <html>
@@ -299,9 +312,9 @@ function html() {
   .edu-inst { font-size: 10pt; color: #64748b; display: block; }
   .edu-desc { font-size: 10pt; color: #475569; margin-top: 2px; line-height: 1.4; }
 
-  .cert-item { display: flex; gap: 8px; margin-bottom: 8px; break-inside: avoid; }
-  .cert-year { font-size: 10pt; font-weight: 600; color: #1e3a5f; min-width: 40px; }
-  .cert-info { flex: 1; }
+  .cert-group { break-inside: avoid; }
+  .cert-group-hdr { font-size: 10pt; font-weight: 700; color: #1e3a5f; display: block; margin-bottom: 4px; }
+  .cert-item { display: block; margin-bottom: 5px; break-inside: avoid; }
   .cert-title { font-size: 10pt; font-weight: 600; display: block; }
   .cert-inst { font-size: 9.5pt; color: #64748b; display: block; }
 
@@ -408,8 +421,7 @@ function html() {
 
     <div class="section-title">Cursos y Certificaciones</div>
     <div class="cols-2">
-      <div>${renderCertCol(certsCol1)}</div>
-      <div>${renderCertCol(certsCol2)}</div>
+      ${courseGroups.map(renderCertGroup).join('')}
     </div>
 
     <div class="section-title">Experiencia Laboral</div>

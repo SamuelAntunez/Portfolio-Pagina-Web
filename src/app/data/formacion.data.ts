@@ -69,10 +69,35 @@ export const formacion: FormacionEntry[] = [
   {
     title: 'JavaScript Moderno: Guía para dominar el lenguaje',
     institution: 'Fernando Herrera — Udemy',
-    year: '2026',
+    year: '2025',
     description:
       'Fundamentos y características avanzadas de JavaScript: ES6+, asincronía, closures, prototipos y patrones de diseño. 20.5 horas.',
     type: 'curso',
     link: 'https://www.udemy.com/certificate/UC-d07de123-c552-4066-8397-1a31c80b4075/',
   },
+  {
+    title: 'Curso de C# .NET',
+    institution: 'Héctor de León Guevara - Metal Code',
+    year: '2026',
+    description: 'Fundamentos y Caracteristicas avanzadas de C#. 7 horas.',
+    type: 'curso',
+    link: 'https://courses.metalcode.io/certificates/no043q7zps'
+  },
+      {
+    title: 'Curso de Fundamentos de .NET',
+    institution: 'Héctor de León Guevara - Metal Code',
+    year: '2026',
+    description: 'Fundamentos y Caracteristicas de .NET, Clean Architecture y buenas practicas. 5 horas.',
+    type: 'curso',
+    link: 'https://courses.metalcode.io/certificates/oh5cdasffy'
+  },
+  {
+    title: 'Curso de Programación Backend en .NET',
+    institution: 'Héctor de León Guevara - Metal Code',
+    year: '2026',
+    description: 'Creación de endpoints con ASP.NET Core, uso de Controllers, Minimal APIs, middlewares personalizados y validación de datos. 6.5 horas.',
+    type: 'curso',
+    link: 'https://courses.metalcode.io/certificates/kggpmuroqy'
+  },
+
 ];
